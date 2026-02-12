@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Read(dir:*)",
+      "Write(dir:*)",
+      "Edit(dir:*)",
+      "Delete(dir:*)",
+      "Create(dir:*)",
+      "Search(dir:*)",
+      "Network(*)",
+      "Execute(*)",
+      "Process(*)",
+      "System(*)",
+      "Bash(git init:*)",
+      "Bash(trade/Scripts/pip.exe install:*)",
+      "Bash(trade/Scripts/python.exe:*)",
+      "Bash(find:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(pip uninstall:*)",
+      "WebFetch(domain:rapidapi.com)",
+      "WebSearch",
+      "Bash(timeout:*)",
+      "Bash(npm install:*)",
+      "Bash(npx tailwindcss init -p)",
+      "Bash(node node_modules/tailwindcss/lib/cli.js:*)",
+      "Bash(set BROWSER=none)",
+      "Bash(npm start)",
+      "Bash(ping:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(powershell -Command \"Stop-Process -Id 1862664 -Force\")",
+      "Bash(npm uninstall:*)",
+      "Bash(powershell -Command \"Stop-Process -Id 1870816 -Force\")",
+      "Bash(powershell -Command:*)"
+    ]
+  }
+}

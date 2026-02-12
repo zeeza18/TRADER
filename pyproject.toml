@@ -1,0 +1,107 @@
+[project]
+name = "agentic-trader"
+version = "0.1.0"
+description = "Autonomous AI-powered trading system for Indian stock market"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Your Name", email = "your@email.com"}]
+keywords = ["trading", "ai", "agents", "stocks", "india", "nse"]
+
+dependencies = [
+    # Core
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+
+    # Database
+    "sqlalchemy>=2.0.25",
+    "psycopg2-binary>=2.9.9",
+    "alembic>=1.13.0",
+    "redis>=5.0.0",
+
+    # AI APIs
+    "openai>=1.12.0",
+    "google-generativeai>=0.4.0",
+    # "anthropic>=0.18.0",  # Add later
+
+    # ML/Sentiment
+    "transformers>=4.37.0",
+    "accelerate>=0.26.0",
+    "torch>=2.1.0",
+
+    # Data Collection
+    "yfinance>=0.2.36",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.1.0",
+    "feedparser>=6.0.0",
+    "praw>=7.7.0",
+    "aiohttp>=3.9.0",
+    "httpx>=0.26.0",
+
+    # Technical Analysis
+    "ta-lib>=0.4.28",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+
+    # Browser Automation
+    "playwright>=1.41.0",
+
+    # Visualization
+    "mplfinance>=0.12.10b0",
+    "plotly>=5.18.0",
+    "pillow>=10.2.0",
+
+    # Scheduling & Async
+    "apscheduler>=3.10.0",
+    "asyncio>=3.4.3",
+
+    # Utilities
+    "tenacity>=8.2.0",
+    "python-dateutil>=2.8.0",
+    "pytz>=2024.1",
+    "structlog>=24.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.2.0",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+    "ipython>=8.20.0",
+]
+
+[project.scripts]
+trader = "src.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.isort]
+known-first-party = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
